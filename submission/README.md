@@ -45,7 +45,7 @@ The repo-level files contain the rest:
 ```text
 README.md                       main project overview
 docs/METHODS.md                 method note
-docs/RUN_ON_HELDOUT_NEW.md      held-out-new runner instructions
-docs/SUBMISSION_GUIDE.md        short submission/email guide
+docs/HELDOUT_EVALUATION.md      held-out-new runner instructions
+docs/PROJECT_STRUCTURE.md       repository layout
 reports/                        diagnostics and validation reports
 ```
