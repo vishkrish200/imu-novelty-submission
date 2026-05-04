@@ -1,7 +1,9 @@
 # IMU Novelty Submission
 
-This repository contains the clean submission package and runnable algorithm
-surface for the Build active-learning IMU challenge.
+Clean submission-first repository for the Build active-learning IMU challenge.
+
+The project ranks newly arrived 30 Hz IMU clips by how much useful new
+information they add relative to the existing old-support corpus.
 
 ## Primary Public Submission
 
@@ -18,16 +20,10 @@ rank,score,new_worker_id
 ```
 
 `rank=1` is the clip selected as most valuable/new-information-rich by the
-selector.
-
-The submission folder is intentionally small:
+selector. A backup internal-ID variant is available at:
 
 ```text
-submission/
-  ranked_new_clips.csv
-  ranked_new_clips_worker_id.csv
-  README.md
-  SUBMISSION_MANIFEST.json
+submission/ranked_new_clips_worker_id.csv
 ```
 
 ## Method
@@ -48,40 +44,65 @@ The selector blends novelty scores, applies quality and physical-validity gates,
 uses k-center-style redundancy control within the new batch, and demotes likely
 sensor artifacts.
 
-## Held-Out New Manifest
+## Install
 
-For the likely held-out mode:
-
-```text
-same public 200,000-clip old corpus + different hidden new-candidate manifest
-```
-
-prepare a run package:
+For local packaging and validation:
 
 ```bash
-python -m marginal_value.active.run_hidden_test \
+python3 -m pip install -e .
+```
+
+For held-out-new runs that launch Modal jobs:
+
+```bash
+python3 -m pip install -e ".[modal]"
+```
+
+For local TS2Vec checkpoint inference outside Modal:
+
+```bash
+python3 -m pip install -e ".[ts2vec]"
+```
+
+## Common Commands
+
+Validate the tracked public submission:
+
+```bash
+make validate-submission
+```
+
+Run the focused test suite:
+
+```bash
+make test
+```
+
+Prepare a held-out-new run package:
+
+```bash
+imu-novelty prepare-hidden-test \
   --old-manifest /path/to/pretrain_urls.txt \
   --new-manifest /path/to/hidden_new_urls.txt \
   --run-dir artifacts/hidden_test_run \
   --run-id eddy_hidden_new
 ```
 
-Validate before remote compute:
+Validate that package before remote compute:
 
 ```bash
-python -m marginal_value.active.run_hidden_test \
-  --run-dir artifacts/hidden_test_run \
-  --validate-only
+imu-novelty validate-hidden-test \
+  --run-dir artifacts/hidden_test_run
 ```
 
-Then run:
+Run the generated package:
 
 ```bash
 cd artifacts/hidden_test_run
 REPO_ROOT=/path/to/imu-novelty-submission ./commands.sh
 ```
 
-Primary output:
+Primary held-out output:
 
 ```text
 artifacts/hidden_test_run/final_package/ranked_new_clips.csv
@@ -93,18 +114,18 @@ The same runner emits an exact-window-only fallback under:
 artifacts/hidden_test_run/final_package_exact_window_old_novelty/
 ```
 
-The Modal entrypoints used by the generated run package live under `modal/`.
-They are kept out of the root so the public submission files stay easy to find.
-
 ## Repo Layout
 
 ```text
-submission/     public CSVs to send
-reports/        diagnostics, selector reports, validation reports
-docs/           method note, held-out instructions, submission guide
-marginal_value/ runnable ranking and packaging code
-modal/          Modal entrypoints used by the held-out-new runner
-tests/          focused submission-path tests
+submission/       public CSVs to send
+reports/          diagnostics, selector reports, validation reports
+docs/             method notes and run guides
+src/marginal_value/
+                  installable Python package
+pipelines/modal/  Modal entrypoints used by held-out-new runs
+configs/          packaging config for the promoted public artifact
+scripts/          small local validation helpers
+tests/            focused submission-path tests
 ```
 
 ## Important Assumption

@@ -124,30 +124,37 @@ class ActiveRunHiddenTestTests(unittest.TestCase):
         self.assertIn("exact-window old-novelty baseline", old_novelty_package_config["method"]["name"])
         self.assertIn('export MV_DATA_VOLUME="imu-novelty-subset-data"', commands)
         self.assertIn('export MV_ARTIFACTS_VOLUME="activelearning-imu-rebuild-cache"', commands)
+        self.assertIn('export PYTHONPATH="$REPO_ROOT/src:${PYTHONPATH:-}"', commands)
         self.assertIn('modal volume put "$MV_DATA_VOLUME"', commands)
-        self.assertIn('modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_old_manifest_urls.json" --run-full', commands)
-        self.assertIn('modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_new_manifest_urls.json" --run-full', commands)
-        self.assertLess(
-            commands.index("modal/cache_manifest_urls.py --config-path"),
-            commands.index("modal/build_full_support_shards.py"),
-        )
-        self.assertIn("modal/build_full_support_shards.py", commands)
         self.assertIn(
-            'modal/active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_old_novelty_rank.json" --run-full --skip-smoke --wait-full',
+            'pipelines/modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_old_manifest_urls.json" --run-full',
+            commands,
+        )
+        self.assertIn(
+            'pipelines/modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_new_manifest_urls.json" --run-full',
+            commands,
+        )
+        self.assertLess(
+            commands.index("pipelines/modal/cache_manifest_urls.py --config-path"),
+            commands.index("pipelines/modal/build_full_support_shards.py"),
+        )
+        self.assertIn("pipelines/modal/build_full_support_shards.py", commands)
+        self.assertIn(
+            'pipelines/modal/active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_old_novelty_rank.json" --run-full --skip-smoke --wait-full',
             commands,
         )
         self.assertLess(
             commands.index("active_exact_window_old_novelty_rank.json"),
             commands.index("active_embedding_precompute_ts2vec_new.json"),
         )
-        self.assertIn("modal/active_embedding_precompute.py", commands)
+        self.assertIn("pipelines/modal/active_embedding_precompute.py", commands)
         self.assertIn(
-            'modal/active_embedding_precompute.py --config-path "$RUN_DIR/configs/active_embedding_precompute_ts2vec_new.json" --run-full --skip-smoke --wait-full',
+            'pipelines/modal/active_embedding_precompute.py --config-path "$RUN_DIR/configs/active_embedding_precompute_ts2vec_new.json" --run-full --skip-smoke --wait-full',
             commands,
         )
         self.assertNotIn("spawned by its Modal wrapper", commands)
-        self.assertIn("modal/active_exact_window_blend_rank.py", commands)
-        self.assertIn("modal/active_spike_hygiene_ablation.py", commands)
+        self.assertIn("pipelines/modal/active_exact_window_blend_rank.py", commands)
+        self.assertIn("pipelines/modal/active_spike_hygiene_ablation.py", commands)
         self.assertIn('mkdir -p "$RUN_DIR/source_artifacts/artifact_hygiene_ablation"', commands)
         self.assertIn(
             "spike_hygiene_ablation_artifact_gate_submission_full_new_worker_id.csv",
@@ -160,6 +167,7 @@ class ActiveRunHiddenTestTests(unittest.TestCase):
         self.assertIn("spike_hygiene_ablation_artifact_gate_diagnostics_full.csv", commands)
         self.assertIn("spike_hygiene_ablation_report_full.json", commands)
         self.assertIn("final_package_exact_window_old_novelty", commands)
+        self.assertIn("python3 -m marginal_value.cli package-final", commands)
         self.assertIn("active_exact_window_blend_submission_full_new_worker_id.csv", commands)
         self.assertNotIn(
             'modal volume get activelearning-imu-rebuild-cache active/hidden_test/unit_run/artifact_hygiene_ablation "$RUN_DIR/source_artifacts/artifact_hygiene_ablation"',

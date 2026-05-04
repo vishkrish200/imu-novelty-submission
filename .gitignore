@@ -8,8 +8,7 @@ __pycache__/
 /data/
 /artifacts/
 /outputs/
-/*.egg-info/
+*.egg-info/
 *.log
 
 .DS_Store
-

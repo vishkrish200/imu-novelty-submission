@@ -19,7 +19,7 @@ reused. The run only needs to:
 Prepare a run directory:
 
 ```bash
-python -m marginal_value.active.run_hidden_test \
+imu-novelty prepare-hidden-test \
   --old-manifest /path/to/pretrain_urls.txt \
   --new-manifest /path/to/hidden_new_urls.txt \
   --run-dir artifacts/hidden_test_run \
@@ -29,9 +29,8 @@ python -m marginal_value.active.run_hidden_test \
 Validate the generated run package before spending remote compute:
 
 ```bash
-python -m marginal_value.active.run_hidden_test \
-  --run-dir artifacts/hidden_test_run \
-  --validate-only
+imu-novelty validate-hidden-test \
+  --run-dir artifacts/hidden_test_run
 ```
 
 Then run:

@@ -111,7 +111,7 @@ and evaluates top-K prefixes.
 Evaluator or submitter runs:
 
 ```text
-python -m marginal_value.active.run_hidden_test \
+imu-novelty prepare-hidden-test \
   --old-manifest /path/to/pretrain_urls.txt \
   --new-manifest /path/to/hidden_new_urls.txt \
   --run-dir artifacts/hidden_test_run \
@@ -121,9 +121,8 @@ python -m marginal_value.active.run_hidden_test \
 Then:
 
 ```text
-python -m marginal_value.active.run_hidden_test \
-  --run-dir artifacts/hidden_test_run \
-  --validate-only
+imu-novelty validate-hidden-test \
+  --run-dir artifacts/hidden_test_run
 ```
 
 Then:

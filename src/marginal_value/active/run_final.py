@@ -295,7 +295,7 @@ ranked CSV.
 ## Reproduce The Package
 
 ```bash
-python -m marginal_value.active.run_final \\
+imu-novelty package-final \\
   --config-path <final-package-config>
 ```
 

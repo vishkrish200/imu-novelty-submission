@@ -16,7 +16,14 @@ ts2vec = [
   "torch",
 ]
 
+[project.scripts]
+imu-novelty = "marginal_value.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["marginal_value*"]
 
 [build-system]
