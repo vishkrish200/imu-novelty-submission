@@ -1,64 +1,20 @@
 {
   "created_date": "2026-05-04",
   "files": {
-    "METHODS.md": {
-      "sha256": "489207f6afb24e313290d07523446cbda6b8143688121a90bb9ece586defcc47",
-      "size_bytes": 1772
-    },
     "README.md": {
-      "sha256": "5e42f8f881836e1963f08cc78de700943cf653538dd1e4659de094494c1c1312",
-      "size_bytes": 4370
-    },
-    "RUN_ON_HELDOUT_NEW.md": {
-      "sha256": "862664aa19e389a5adca67a15a57ba0a3a317614ede87347e24a2515507e797f",
-      "size_bytes": 1715
-    },
-    "SUBMISSION_GUIDE.md": {
-      "sha256": "855b49d07dafa9e87b84dc436c30255dd93a3282e9d3941db282e0f12d2945ad",
-      "size_bytes": 2760
-    },
-    "diagnostics.csv": {
-      "sha256": "5a8d50eac608667c3e8c06ba8003ec4b7166e4788c5b4354145cd62f2de77b8d",
-      "size_bytes": 2576129
-    },
-    "exact_selector_report.json": {
-      "sha256": "921fc1c0fd8f1af20ad7b959271c358058a53ceb5c52a13722bb39c652ba9d06",
-      "size_bytes": 3755
-    },
-    "feature_schema.json": {
-      "sha256": "ccbdb8df17514ac5acba8d58a7896cc13111a6736a91260ae391f1954eddc01d",
-      "size_bytes": 6328
-    },
-    "final_package_report.json": {
-      "sha256": "0fe555218c7a3ac6a1c9ff9c9b895f7eacf5b5e26e0d4304c1f15d3ef513f432",
-      "size_bytes": 1364
+      "sha256": "e7e9c608933652f4e7ea3c9bcab6672224b217ccd3262504512d12440bf77aac",
+      "size_bytes": 1070
     },
     "ranked_new_clips.csv": {
-      "sha256": "c198233375c10c14cae19330fa43fc6fc70fbf73a4e253a38c89a54ff760c09c",
-      "size_bytes": 49809
-    },
-    "ranked_new_clips_new_worker_id.csv": {
       "sha256": "c198233375c10c14cae19330fa43fc6fc70fbf73a4e253a38c89a54ff760c09c",
       "size_bytes": 49809
     },
     "ranked_new_clips_worker_id.csv": {
       "sha256": "7e23bb34d19a09d623fd36fc1088ab2cb5b71b7b86f891adc4fb8afb06c7c67c",
       "size_bytes": 49805
-    },
-    "selector_config.json": {
-      "sha256": "bf158dc11d4a62972f5a3cc48174d462b9a44d20c379f83c7cc0f56a96bf49b9",
-      "size_bytes": 1639
-    },
-    "selector_report.json": {
-      "sha256": "6f6da8ed8f0002b23daaaff7bb84a7236f2a57fbf4418fb25669be0b9602987d",
-      "size_bytes": 15042
-    },
-    "validation_report.json": {
-      "sha256": "9442bfa8d0f794f89d76836d03ac1f038746074a10f79ddeda9f3e78d7661a3a",
-      "size_bytes": 62468
     }
   },
-  "package": "active_learning_submission_exact_full_ts2vec",
+  "package": "imu_novelty_submission_public_csvs",
   "primary_id_column": "new_worker_id",
   "primary_submission": "ranked_new_clips.csv",
   "row_count": 2000

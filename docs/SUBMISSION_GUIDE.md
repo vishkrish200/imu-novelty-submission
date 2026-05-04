@@ -14,23 +14,21 @@ Support files:
 
 ```text
 README.md
-METHODS.md
-RUN_ON_HELDOUT_NEW.md
-diagnostics.csv
-selector_config.json
-feature_schema.json
-selector_report.json
-exact_selector_report.json
-validation_report.json
-final_package_report.json
 SUBMISSION_MANIFEST.json
 ```
 
 Backup ID files:
 
 ```text
-ranked_new_clips_new_worker_id.csv
 ranked_new_clips_worker_id.csv
+```
+
+Additional review material lives outside the tiny submission folder:
+
+```text
+docs/METHODS.md
+docs/RUN_ON_HELDOUT_NEW.md
+reports/
 ```
 
 ## Recommended Email Text
@@ -132,7 +130,7 @@ Then:
 
 ```text
 cd artifacts/hidden_test_run
-REPO_ROOT=/path/to/active-learning-v2 ./commands.sh
+REPO_ROOT=/path/to/imu-novelty-submission ./commands.sh
 ```
 
 Primary output:

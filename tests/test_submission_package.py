@@ -9,6 +9,10 @@ class SubmissionPackageTests(unittest.TestCase):
     def test_submission_manifest_matches_ranked_public_output(self):
         root = Path("submission")
         manifest = json.loads((root / "SUBMISSION_MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            sorted(path.name for path in root.iterdir() if path.is_file()),
+            ["README.md", "SUBMISSION_MANIFEST.json", "ranked_new_clips.csv", "ranked_new_clips_worker_id.csv"],
+        )
         for relpath, expected in manifest["files"].items():
             path = root / relpath
             self.assertTrue(path.exists(), relpath)

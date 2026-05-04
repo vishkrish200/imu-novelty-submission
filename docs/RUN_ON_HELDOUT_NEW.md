@@ -38,7 +38,7 @@ Then run:
 
 ```bash
 cd artifacts/hidden_test_run
-REPO_ROOT=/path/to/active-learning-v2 ./commands.sh
+REPO_ROOT=/path/to/imu-novelty-submission ./commands.sh
 ```
 
 Primary output:

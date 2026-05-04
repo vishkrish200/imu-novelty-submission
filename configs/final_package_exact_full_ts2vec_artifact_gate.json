@@ -15,13 +15,13 @@
     "new_manifest": "cache/manifests/new_urls.txt"
   },
   "source_artifacts": {
-    "source_dir": "submission",
-    "primary_submission": "ranked_new_clips.csv",
-    "backup_worker_submission": "ranked_new_clips_worker_id.csv",
-    "diagnostics": "diagnostics.csv",
-    "selector_report": "selector_report.json",
-    "exact_selector_report": "exact_selector_report.json",
-    "validation_report": "validation_report.json"
+    "source_dir": ".",
+    "primary_submission": "submission/ranked_new_clips.csv",
+    "backup_worker_submission": "submission/ranked_new_clips_worker_id.csv",
+    "diagnostics": "reports/diagnostics.csv",
+    "selector_report": "reports/selector_report.json",
+    "exact_selector_report": "reports/exact_selector_report.json",
+    "validation_report": "reports/validation_report.json"
   },
   "artifacts": {
     "output_dir": "artifacts/final_selector/exact_full_ts2vec_artifact_gate"

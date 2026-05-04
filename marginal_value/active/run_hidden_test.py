@@ -661,15 +661,15 @@ export MV_ARTIFACTS_VOLUME="{artifacts_volume}"
 modal volume put "$MV_DATA_VOLUME" "$RUN_DIR/manifests/pretrain_urls.txt" {remote_manifest_dir}/pretrain_urls.txt --force
 modal volume put "$MV_DATA_VOLUME" "$RUN_DIR/manifests/new_urls.txt" {remote_manifest_dir}/new_urls.txt --force
 
-modal run modal_cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_old_manifest_urls.json" --run-full
-modal run modal_cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_new_manifest_urls.json" --run-full
+modal run modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_old_manifest_urls.json" --run-full
+modal run modal/cache_manifest_urls.py --config-path "$RUN_DIR/configs/cache_new_manifest_urls.json" --run-full
 
-modal run modal_build_full_support_shards.py --config-path "$RUN_DIR/configs/build_full_support_window_shards.json" --run-full --wait-full
-modal run modal_active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_old_novelty_rank.json" --run-full --skip-smoke --wait-full
-modal run modal_active_embedding_precompute.py --config-path "$RUN_DIR/configs/active_embedding_precompute_ts2vec_new.json" --run-full --skip-smoke --wait-full
+modal run modal/build_full_support_shards.py --config-path "$RUN_DIR/configs/build_full_support_window_shards.json" --run-full --wait-full
+modal run modal/active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_old_novelty_rank.json" --run-full --skip-smoke --wait-full
+modal run modal/active_embedding_precompute.py --config-path "$RUN_DIR/configs/active_embedding_precompute_ts2vec_new.json" --run-full --skip-smoke --wait-full
 
-modal run modal_active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_blend_rank.json" --run-full --skip-smoke --wait-full
-modal run modal_active_spike_hygiene_ablation.py --config-path "$RUN_DIR/configs/active_spike_hygiene_ablation_artifact_gate.json"
+modal run modal/active_exact_window_blend_rank.py --config-path "$RUN_DIR/configs/active_exact_window_blend_rank.json" --run-full --skip-smoke --wait-full
+modal run modal/active_spike_hygiene_ablation.py --config-path "$RUN_DIR/configs/active_spike_hygiene_ablation_artifact_gate.json"
 
 rm -rf "$RUN_DIR/source_artifacts/exact_window_old_novelty"
 mkdir -p "$RUN_DIR/source_artifacts/exact_window_old_novelty"

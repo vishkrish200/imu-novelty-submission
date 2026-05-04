@@ -258,7 +258,7 @@ def _cache_one_url(url: str, raw_path_text: str, feature_path_text: str, downloa
 
 def _download_url(url: str, output_path: Path, *, timeout: float) -> None:
     tmp_path = output_path.with_name(f"{output_path.name}.tmp.{threading.get_ident()}.{uuid.uuid4().hex}")
-    request = Request(url, headers={"User-Agent": "active-learning-v2-cache/1.0"})
+    request = Request(url, headers={"User-Agent": "imu-novelty-submission-cache/1.0"})
     with urlopen(request, timeout=timeout) as response:
         status = getattr(response, "status", 200)
         if int(status) >= 400:
