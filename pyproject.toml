@@ -1,0 +1,24 @@
+[project]
+name = "imu-novelty-submission"
+version = "0.1.0"
+description = "Exact full-support IMU novelty-ranking submission for the Build active-learning challenge."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+]
+
+[project.optional-dependencies]
+modal = [
+  "modal",
+]
+ts2vec = [
+  "torch",
+]
+
+[tool.setuptools.packages.find]
+include = ["marginal_value*"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"

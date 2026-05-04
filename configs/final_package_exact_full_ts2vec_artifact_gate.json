@@ -1,0 +1,32 @@
+{
+  "method": {
+    "name": "artifact-gate exact-full TS2Vec / exact-window blend",
+    "primary_submission_id_column": "new_worker_id",
+    "claim": "Exact-full TS2Vec / exact-window blended k-center selector with artifact-aware trace rerank.",
+    "known_limitations": [
+      "The final ranking uses the current promoted TS2Vec checkpoint, not a newly retrained fixed-crop checkpoint.",
+      "The window-stat and TS2Vec old-support views are both exact full-support for the provided old corpus.",
+      "The final artifact should not be described as validated clean TS2Vec active learning.",
+      "The external held-out evaluator remains the real test."
+    ]
+  },
+  "inputs": {
+    "old_manifest": "cache/manifests/pretrain_full_cached_urls.txt",
+    "new_manifest": "cache/manifests/new_urls.txt"
+  },
+  "source_artifacts": {
+    "source_dir": "submission",
+    "primary_submission": "ranked_new_clips.csv",
+    "backup_worker_submission": "ranked_new_clips_worker_id.csv",
+    "diagnostics": "diagnostics.csv",
+    "selector_report": "selector_report.json",
+    "exact_selector_report": "exact_selector_report.json",
+    "validation_report": "validation_report.json"
+  },
+  "artifacts": {
+    "output_dir": "artifacts/final_selector/exact_full_ts2vec_artifact_gate"
+  },
+  "validation": {
+    "expected_count": 2000
+  }
+}
