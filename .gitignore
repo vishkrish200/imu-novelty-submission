@@ -12,3 +12,7 @@ __pycache__/
 *.log
 
 .DS_Store
+
+# Local agent/tooling state.
+.claude/
+.omx/
